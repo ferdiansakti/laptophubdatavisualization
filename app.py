@@ -455,7 +455,7 @@ with tabs[0]:
         fig.update_layout(template="plotly_white",height=340,autosize=True,paper_bgcolor="#ffffff",plot_bgcolor="#ffffff",font=dict(color="#344252",family="DM Sans"),margin=dict(l=8,r=12,t=18,b=8),coloraxis_showscale=False,xaxis_title="Unit stok",yaxis_title="")
         render_chart(fig)
     with right:
-        section("Stok berdasarkan kondisi")
+        section("Stok berdasarkan kondisi","Total unit, bukan jumlah baris data.")
         cond=filtered.groupby("condition",as_index=False)["stock"].sum()
         fig=px.pie(cond,names="condition",values="stock",hole=.58,color_discrete_sequence=px.colors.sequential.Blues_r)
         fig.update_layout(template="plotly_white",height=340,autosize=True,paper_bgcolor="#ffffff",plot_bgcolor="#ffffff",font=dict(color="#344252",family="DM Sans"),margin=dict(l=8,r=8,t=18,b=8),legend_title="",legend=dict(orientation="h",yanchor="bottom",y=-0.18,xanchor="center",x=0.5))

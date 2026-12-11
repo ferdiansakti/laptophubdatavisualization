@@ -284,7 +284,7 @@ with st.sidebar:
     st.markdown("### Dataset")
     mode = st.radio(
         "Pilih sumber data",
-        ["Dataset Repository", "Upload Dataset", "Demo sintetis"],
+        ["Dataset Repository", "Upload Dataset"],
         index=0,
         help="Dataset Repository membaca CSV secara otomatis dari folder dataset/ di repository."
     )
@@ -297,43 +297,11 @@ with st.sidebar:
         inv_file = st.file_uploader("Upload inventory.csv", type=["csv"], key="inv")
         tx_file = st.file_uploader("Upload transactions.csv", type=["csv"], key="tx")
         st.caption("Gunakan dua file CSV dengan skema kolom sesuai README.")
-    else:
-        st.info("Mode demo menggunakan data sintetis, bukan data operasional CV Mediasuja.")
     st.markdown("---")
     st.caption("Alur analisis")
     st.markdown("1. Data Understanding\n2. Data Cleaning\n3. Data Integration\n4. EDA & Business Insights\n5. Machine Learning\n6. Recommendations")
 
 # ---------- DATA LOAD ----------
-@st.cache_data(show_spinner=False)
-def demo_data():
-    rng = np.random.default_rng(42)
-    brands = ["Lenovo","Acer","ASUS","Dell","HP","Apple","MSI","Axioo"]
-    models = {"Lenovo":["ThinkPad E14","IdeaPad Slim 3","ThinkBook 14"],"Acer":["Aspire 5","Nitro 5","Swift 3"],"ASUS":["VivoBook 14","TUF Gaming F15","ZenBook 14"],"Dell":["Inspiron 14","Latitude 5420","G15"],"HP":["Pavilion 14","EliteBook 840","Victus 15"],"Apple":["MacBook Air M1","MacBook Air M2","MacBook Pro 13 2020"],"MSI":["Modern 14","GF63 Thin"],"Axioo":["MyBook Hype 5","Pongo 725"]}
-    rows=[]
-    for i in range(420):
-        b = rng.choice(brands,p=[.2,.15,.15,.13,.12,.1,.08,.07])
-        model = rng.choice(models[b])
-        ram = int(rng.choice([4,8,16,32],p=[.08,.42,.38,.12]))
-        storage = int(rng.choice([128,256,512,1000],p=[.08,.35,.45,.12]))
-        price = int(np.clip(1_800_000 + ram*85000 + storage*1700 + rng.normal(0,450000),2_000_000,9_000_000))
-        rows.append({"sku":f"LP-{i+1:05d}","brand":b,"model":model,"processor":rng.choice(["Intel Core i5","Intel Core i7","AMD Ryzen 5","Apple M1","Apple M2"]),
-            "ram_gb":ram,"storage_gb":storage,"storage_type":rng.choice(["SSD","NVMe SSD"]),"gpu":rng.choice(["Integrated","NVIDIA GeForce GTX 1650","AMD Radeon"]),
-            "screen_inches":rng.choice([14.0,15.6,13.3]),"condition":rng.choice(["Used - Good","Used - Fair","Used - Excellent","Refurbished"]),
-            "category":rng.choice(["Business","Gaming","Ultrabook"]),"target_usage":rng.choice(["Office","Design","Gaming","Study"]),
-            "price":price,"stock":int(rng.integers(0,11)),"year":int(rng.choice([2024,2025,2026])),"battery_health_pct":int(rng.integers(65,100)),
-            "warranty":"30 days","description":"Demo synthetic laptop"})
-    inv=pd.DataFrame(rows)
-    tr=[]
-    for i in range(650):
-        sku=rng.choice(inv["sku"])
-        product=inv.loc[inv["sku"]==sku].iloc[0]
-        tr.append({"transaction_id":f"TRX-{i+1:05d}","sku":sku,"brand":product["brand"],"payment_method":rng.choice(["Transfer","Cash","QRIS"]),
-            "sales_channel":rng.choice(["Offline","Marketplace","Website"]),"customer_city":rng.choice(["Jombang","Surabaya","Malang","Kediri"]),
-            "transaction_status":rng.choice(["Completed","Completed","Completed","Cancelled","Pending"]),"salesperson":rng.choice(["Sales A","Sales B","Sales C"]),
-            "unit_cost":product["price"]*.78,"unit_selling_price":product["price"],"quantity_sold":int(rng.integers(1,3)),
-            "discount_pct":float(rng.choice([0,2,5,10])),"transaction_date":pd.Timestamp("2025-01-01")+pd.Timedelta(days=int(rng.integers(0,350)))})
-    return inv,pd.DataFrame(tr)
-
 @st.cache_data(show_spinner=False)
 def load_repository_data(inventory_path, transactions_path, inventory_mtime, transactions_mtime):
     """Load repository CSV files. File timestamps participate in the cache key."""
@@ -372,8 +340,6 @@ try:
         if inv_file is not None and tx_file is not None:
             raw_inv = pd.read_csv(inv_file, dtype="object")
             raw_tx = pd.read_csv(tx_file, dtype="object")
-    elif mode == "Demo sintetis":
-        raw_inv, raw_tx = demo_data()
 except Exception as e:
     load_error = str(e)
 
@@ -412,9 +378,7 @@ except Exception as e:
 
 # ---------- HEADER & FILTERS ----------
 st.markdown('<div class="hero"><div class="eyebrow">LAPTOPHUB / INVENTORY INTELLIGENCE</div><h1>Inventory workspace</h1><p>Ringkasan inventaris, performa penjualan, kualitas data, dan estimasi harga laptop dalam satu tempat.</p></div>',unsafe_allow_html=True)
-if mode == "Demo sintetis":
-    st.markdown('<div class="note">⚠️ <b>DEMO DATA:</b> Seluruh angka pada tampilan ini dibuat secara sintetis untuk demonstrasi aplikasi. Bukan data operasional CV Mediasuja.</div>', unsafe_allow_html=True)
-elif mode == "Dataset Repository":
+if mode == "Dataset Repository":
     st.markdown('<div class="good">✓ Dataset inventory.csv dan transactions.csv berhasil dibaca otomatis dari folder repository/dataset. Pipeline cleaning dan integrasi siap dijalankan.</div>', unsafe_allow_html=True)
 else:
     st.markdown('<div class="good">✓ Dataset berhasil dimuat dari file yang diunggah. Pipeline cleaning dan integrasi siap dijalankan.</div>', unsafe_allow_html=True)
@@ -687,7 +651,7 @@ with tabs[5]:
             st.markdown(f"**{title}**")
             st.write("**Temuan:** "+finding)
             st.write("**Rekomendasi:** "+recommendation)
-    st.markdown('<div class="note">Batas interpretasi: dataset latihan pada notebook bersifat sintetis. Insight di sini adalah demonstrasi analisis dan tidak boleh dianggap sebagai kondisi aktual CV Mediasuja. Validasi dengan data operasional berizin sebelum keputusan bisnis.</div>',unsafe_allow_html=True)
+    st.markdown('<div class="note">Interpretasi dan rekomendasi mengikuti data yang berhasil dimuat serta cakupan periode pengamatan. Pertimbangkan konteks operasional dan validasi data sebelum mengambil keputusan bisnis.</div>',unsafe_allow_html=True)
 
 with tabs[6]:
     section("Data & Export","Unduh data hasil cleaning, ringkasan insight, dan audit yang dihasilkan dari sesi ini.")

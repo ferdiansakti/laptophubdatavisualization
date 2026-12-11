@@ -18,6 +18,9 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
 warnings.filterwarnings("ignore")
 
+# Gunakan tema Plotly terang secara eksplisit agar grafik konsisten di semua browser.
+px.defaults.template = "plotly_white"
+
 st.set_page_config(
     page_title="LaptopHub | Data Intelligence",
     page_icon="💻",
@@ -50,9 +53,12 @@ html, body, [class*="css"] {font-family:'DM Sans',sans-serif; color:var(--ink);}
 div[data-testid="stMetric"] {background:var(--paper);border:1px solid var(--line);padding:13px 15px;border-radius:12px;box-shadow:none;}
 div[data-testid="stMetricLabel"] {color:var(--muted);}
 div[data-testid="stMetricValue"] {color:#202b36;font-weight:800;}
-.stTabs [data-baseweb="tab-list"] {gap:4px;background:#edf0f3;padding:5px;border-radius:12px;}
-.stTabs [data-baseweb="tab"] {background:transparent;border-radius:8px;padding:9px 13px;color:#5d6874;font-weight:600;font-size:.84rem;}
-.stTabs [aria-selected="true"] {background:white !important;color:#1e4f7a !important;box-shadow:0 1px 4px rgba(20,35,50,.08);}
+.stTabs [data-baseweb="tab-list"] {gap:6px;background:#e9edf2;padding:6px;border:1px solid #dce3ea;border-radius:12px;overflow-x:auto;}
+.stTabs button[data-baseweb="tab"] {background:transparent !important;border:1px solid transparent !important;border-radius:8px !important;padding:10px 15px !important;color:#344252 !important;font-weight:700 !important;font-size:.88rem !important;opacity:1 !important;white-space:nowrap;}
+.stTabs button[data-baseweb="tab"] p {color:#344252 !important;opacity:1 !important;font-weight:700 !important;}
+.stTabs button[data-baseweb="tab"][aria-selected="true"] {background:#ffffff !important;color:#174f7c !important;border-color:#d7e2ec !important;box-shadow:0 1px 4px rgba(20,35,50,.10);}
+.stTabs button[data-baseweb="tab"][aria-selected="true"] p {color:#174f7c !important;}
+.stTabs [data-baseweb="tab-highlight"] {background:#2563a6 !important;height:3px !important;}
 [data-testid="stSidebar"] {background:#202a35;border-right:1px solid #303b47;}
 [data-testid="stSidebar"] * {color:#edf2f6;}
 [data-testid="stSidebar"] [data-testid="stCaptionContainer"] {color:#aeb9c4;}
@@ -66,9 +72,11 @@ div[data-testid="stMetricValue"] {color:#202b36;font-weight:800;}
 .stButton>button[kind="primary"]:hover {background:#1e4e79;color:#fff;}
 [data-testid="stExpander"] {background:#fff;border:1px solid var(--line);border-radius:11px;}
 [data-testid="stDataFrame"] {border:1px solid var(--line);border-radius:10px;overflow:hidden;}
-[data-testid="stPlotlyChart"] {background:#fff;border:1px solid var(--line);border-radius:12px;padding:5px;}
+[data-testid="stPlotlyChart"] {background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;min-height:380px;display:flex;align-items:center;}
+[data-testid="stPlotlyChart"] > div {width:100%;}
+[data-testid="stPlotlyChart"] iframe {background:#fff;}
 hr {border-color:var(--line);}
-@media (max-width: 760px) { .block-container {padding-left:1rem;padding-right:1rem;} .hero h1 {font-size:1.5rem;} .stTabs [data-baseweb="tab"] {padding:8px 9px;font-size:.75rem;} }
+@media (max-width: 760px) { .block-container {padding-left:1rem;padding-right:1rem;} .hero h1 {font-size:1.5rem;} .stTabs button[data-baseweb="tab"] {padding:8px 10px !important;font-size:.78rem !important;} }
 </style>
 """, unsafe_allow_html=True)
 
@@ -396,18 +404,18 @@ with tabs[0]:
         section("Komposisi stok per merek","Total unit, bukan jumlah baris produk.")
         b=filtered.groupby("brand",as_index=False)["stock"].sum().sort_values("stock",ascending=True)
         fig=px.bar(b,x="stock",y="brand",orientation="h",text="stock",color="stock",color_continuous_scale=["#b9c9ff","#315ee8"])
-        fig.update_layout(height=360,margin=dict(l=5,r=5,t=15,b=5),coloraxis_showscale=False,xaxis_title="Unit stok",yaxis_title="")
-        st.plotly_chart(fig,use_container_width=True)
+        fig.update_layout(template="plotly_white",height=360,autosize=True,paper_bgcolor="#ffffff",plot_bgcolor="#ffffff",font=dict(color="#344252",family="DM Sans"),margin=dict(l=8,r=12,t=18,b=8),coloraxis_showscale=False,xaxis_title="Unit stok",yaxis_title="")
+        st.plotly_chart(fig,use_container_width=True,theme=None,config={"responsive": True})
     with right:
         section("Stok berdasarkan kondisi")
         cond=filtered.groupby("condition",as_index=False)["stock"].sum()
         fig=px.pie(cond,names="condition",values="stock",hole=.58,color_discrete_sequence=px.colors.sequential.Blues_r)
-        fig.update_layout(height=360,margin=dict(l=5,r=5,t=15,b=5),legend_title="")
-        st.plotly_chart(fig,use_container_width=True)
+        fig.update_layout(template="plotly_white",height=360,autosize=True,paper_bgcolor="#ffffff",plot_bgcolor="#ffffff",font=dict(color="#344252",family="DM Sans"),margin=dict(l=8,r=8,t=18,b=8),legend_title="",legend=dict(orientation="v",yanchor="middle",y=0.5,xanchor="left",x=1.0))
+        st.plotly_chart(fig,use_container_width=True,theme=None,config={"responsive": True})
     section("Sebaran harga laptop")
     fig=px.histogram(filtered,x="price",nbins=28,marginal="box",color_discrete_sequence=["#5578ed"])
     fig.update_layout(height=300,margin=dict(l=5,r=5,t=15,b=5),xaxis_title="Harga (Rp)",yaxis_title="Jumlah produk")
-    st.plotly_chart(fig,use_container_width=True)
+    st.plotly_chart(fig,use_container_width=True,theme=None,config={"responsive": True})
     st.caption(f"Dataset transaksi: {len(tx):,} baris • SKU cocok: {len(matched):,} • Transaksi completed yang cocok: {len(completed):,}")
 
 with tabs[1]:
@@ -449,7 +457,7 @@ with tabs[2]:
     with r:
         fig=px.pie(join_counts,names="Status",values="Jumlah baris",hole=.55,color_discrete_sequence=["#315ee8","#e8a23a"])
         fig.update_layout(height=260,margin=dict(l=0,r=0,t=5,b=5))
-        st.plotly_chart(fig,use_container_width=True)
+        st.plotly_chart(fig,use_container_width=True,theme=None,config={"responsive": True})
     st.markdown("#### Validasi merek dan model")
     if "brand_model_status" in inv:
         brand_audit=inv["brand_model_status"].value_counts(dropna=False).rename_axis("Status").reset_index(name="Jumlah")
@@ -468,7 +476,7 @@ with tabs[3]:
     with c1:
         fig=px.bar(bs.sort_values("stock"),x="stock",y="brand",orientation="h",text="stock",color="stock",color_continuous_scale=["#b9c9ff","#315ee8"])
         fig.update_layout(height=300,margin=dict(l=0,r=0,t=5,b=0),coloraxis_showscale=False,xaxis_title="Total unit stok",yaxis_title="")
-        st.plotly_chart(fig,use_container_width=True)
+        st.plotly_chart(fig,use_container_width=True,theme=None,config={"responsive": True})
     with c2:
         st.metric("Stok tertinggi",bs.iloc[0]["brand"],f'{int(bs.iloc[0]["stock"]):,} unit')
         st.write("Gunakan distribusi ini untuk memantau komposisi persediaan. Stok tinggi tidak otomatis berarti permintaan tinggi.")
@@ -482,7 +490,7 @@ with tabs[3]:
     p4.metric("Harga maksimum",rupiah(inv.price.max()))
     fig=px.histogram(inv,x="price",nbins=30,marginal="box",color_discrete_sequence=["#5b7cf0"])
     fig.update_layout(height=280,margin=dict(l=0,r=0,t=5,b=0),xaxis_title="Harga (Rp)",yaxis_title="Jumlah produk")
-    st.plotly_chart(fig,use_container_width=True)
+    st.plotly_chart(fig,use_container_width=True,theme=None,config={"responsive": True})
     st.divider()
     # Q3
     st.markdown("### 03 · Spesifikasi laptop apa yang paling banyak terjual?")
@@ -491,7 +499,7 @@ with tabs[3]:
         top["Spesifikasi"]=top.apply(lambda r:f'{r["brand_inventory"]} {r["model"]} · RAM {r["ram_gb"]} GB · {r["storage_gb"]} GB',axis=1)
         fig=px.bar(top.sort_values("units_sold"),x="units_sold",y="Spesifikasi",orientation="h",text="units_sold",color_discrete_sequence=["#23a68c"])
         fig.update_layout(height=350,margin=dict(l=0,r=0,t=5,b=0),xaxis_title="Unit terjual",yaxis_title="")
-        st.plotly_chart(fig,use_container_width=True)
+        st.plotly_chart(fig,use_container_width=True,theme=None,config={"responsive": True})
         st.dataframe(top.drop(columns=["Spesifikasi"]),use_container_width=True,hide_index=True)
     else:
         st.info("Belum ada transaksi Completed dengan SKU yang cocok untuk analisis spesifikasi terlaris.")
@@ -503,7 +511,7 @@ with tabs[3]:
     with c1:
         fig=px.bar(sc,x="condition",y="stock",text="stock",color="stock",color_continuous_scale=["#b8e7dc","#1a9b80"])
         fig.update_layout(height=300,margin=dict(l=0,r=0,t=5,b=0),coloraxis_showscale=False,xaxis_title="",yaxis_title="Unit stok")
-        st.plotly_chart(fig,use_container_width=True)
+        st.plotly_chart(fig,use_container_width=True,theme=None,config={"responsive": True})
     with c2: st.dataframe(sc.rename(columns={"condition":"Kondisi","stock":"Total stok"}),use_container_width=True,hide_index=True)
     st.divider()
     # Q5
@@ -516,7 +524,7 @@ with tabs[3]:
     with c2:
         fig=px.bar(low,x="brand",y="stock",text="stock",color_discrete_sequence=["#edaa4b"])
         fig.update_layout(height=260,margin=dict(l=0,r=0,t=5,b=0),xaxis_title="",yaxis_title="Unit stok")
-        st.plotly_chart(fig,use_container_width=True)
+        st.plotly_chart(fig,use_container_width=True,theme=None,config={"responsive": True})
     st.divider()
     # Q6
     st.markdown("### 06 · Apakah RAM berkaitan dengan harga?")
@@ -527,7 +535,7 @@ with tabs[3]:
     c3.metric("Arah hubungan",strength,"Korelasi bukan sebab-akibat")
     fig=px.scatter(ramdata,x="ram_gb",y="price",trendline="ols",opacity=.45,color_discrete_sequence=["#5578ed"])
     fig.update_layout(height=320,margin=dict(l=0,r=0,t=5,b=0),xaxis_title="RAM (GB)",yaxis_title="Harga (Rp)")
-    st.plotly_chart(fig,use_container_width=True)
+    st.plotly_chart(fig,use_container_width=True,theme=None,config={"responsive": True})
     st.caption("Pearson mengukur hubungan linear; Spearman mengukur hubungan monotonik. Keduanya tidak membuktikan bahwa RAM menyebabkan perubahan harga.")
 
 with tabs[4]:
@@ -574,14 +582,14 @@ with tabs[4]:
             st.dataframe(comp.style.format({"MAE":"{:,.0f}","RMSE":"{:,.0f}","R²":"{:.3f}"}),use_container_width=True,hide_index=True)
             fig=px.bar(comp.melt(id_vars="Model",value_vars=["MAE","RMSE"],var_name="Metrik",value_name="Nilai"),x="Model",y="Nilai",color="Metrik",barmode="group",color_discrete_sequence=["#315ee8","#82a2ff"])
             fig.update_layout(height=300,margin=dict(l=0,r=0,t=5,b=0),yaxis_title="Nilai error (Rp)")
-            st.plotly_chart(fig,use_container_width=True)
+            st.plotly_chart(fig,use_container_width=True,theme=None,config={"responsive": True})
             ytest,pred,bestname=st.session_state["ml_test"]
             actual_pred=pd.DataFrame({"Harga aktual":ytest.values,"Harga prediksi":pred})
             fig=px.scatter(actual_pred,x="Harga aktual",y="Harga prediksi",opacity=.6,color_discrete_sequence=["#315ee8"])
             lo=min(actual_pred.min()); hi=max(actual_pred.max())
             fig.add_trace(go.Scatter(x=[lo,hi],y=[lo,hi],mode="lines",name="Prediksi ideal",line=dict(dash="dash",color="#ef8d43")))
             fig.update_layout(height=340,margin=dict(l=0,r=0,t=5,b=0))
-            st.plotly_chart(fig,use_container_width=True)
+            st.plotly_chart(fig,use_container_width=True,theme=None,config={"responsive": True})
             st.markdown("#### Coba estimasi harga laptop")
             models=st.session_state["ml_models"]
             with st.form("predict_form"):

@@ -25,37 +25,50 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# ---------- THEME ----------
+# ---------- THEME: MINIMAL LAPTOP / PRODUCTIVITY ----------
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
-html, body, [class*="css"] {font-family:'DM Sans',sans-serif;}
-.stApp {background:linear-gradient(180deg,#f7f9ff 0%,#f4f7fc 55%,#f8faff 100%);}
-.block-container {padding-top:1.35rem;padding-bottom:2.5rem;max-width:1500px;}
-.hero {padding:1.35rem 1.6rem;border-radius:24px;background:linear-gradient(120deg,#101b3c 0%,#2449a5 58%,#5378f4 100%);color:white;margin-bottom:1.1rem;box-shadow:0 12px 32px rgba(35,69,155,.16);}
-.hero h1 {font-family:'Manrope',sans-serif;font-weight:800;letter-spacing:-1.2px;margin:0;font-size:2.15rem;}
-.hero p {color:#dce6ff;margin:.35rem 0 0 0;font-size:1rem;}
-.eyebrow {text-transform:uppercase;letter-spacing:2px;font-size:.72rem;font-weight:800;color:#a9c2ff;margin-bottom:.35rem;}
-.kpi {background:white;border:1px solid #e5eaf5;border-radius:18px;padding:1rem 1.1rem;box-shadow:0 5px 18px rgba(24,45,90,.045);min-height:112px;}
-.kpi .label {font-size:.78rem;color:#68758e;font-weight:700;}
-.kpi .value {font-family:'Manrope',sans-serif;font-size:1.65rem;font-weight:800;color:#152344;margin-top:.25rem;}
-.kpi .hint {font-size:.75rem;color:#8490a6;margin-top:.15rem;}
-.section-title {font-family:'Manrope',sans-serif;font-weight:800;color:#182849;font-size:1.28rem;margin:.35rem 0 .15rem;}
-.section-sub {color:#71809a;font-size:.88rem;margin-bottom:.8rem;}
-.insight {border-left:4px solid #4f72ed;background:#eef3ff;padding:.85rem 1rem;border-radius:0 14px 14px 0;color:#26395f;margin:.45rem 0 1rem;}
-.note {background:#fff8e8;border:1px solid #f5dfaa;color:#77551a;border-radius:12px;padding:.75rem .9rem;font-size:.85rem;}
-.good {background:#eaf8f2;border:1px solid #c9eddd;color:#176b4c;border-radius:12px;padding:.75rem .9rem;font-size:.85rem;}
-div[data-testid="stMetric"] {background:white;border:1px solid #e5eaf5;padding:14px 16px;border-radius:16px;box-shadow:0 4px 16px rgba(24,45,90,.04);}
-div[data-testid="stMetricLabel"] {color:#68758e;}
-div[data-testid="stMetricValue"] {color:#17264a;font-weight:800;}
-.stTabs [data-baseweb="tab-list"] {gap:8px;}
-.stTabs [data-baseweb="tab"] {background:#edf1fa;border-radius:10px 10px 0 0;padding:10px 16px;color:#35466c;font-weight:700;}
-.stTabs [aria-selected="true"] {background:#315ee8 !important;color:white !important;}
-[data-testid="stSidebar"] {background:#101b36;}
-[data-testid="stSidebar"] * {color:#f4f7ff;}
-[data-testid="stSidebar"] .stCaption {color:#b6c4e2;}
-div.stButton>button {border-radius:12px;font-weight:700;border:0;background:linear-gradient(90deg,#315ee8,#6685f5);color:white;}
-div.stDownloadButton>button {border-radius:10px;font-weight:700;}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+:root { --ink:#202833; --muted:#77818d; --line:#e7ebef; --paper:#ffffff; --canvas:#f5f7f9; --accent:#2563a6; --accent-soft:#eaf2f9; }
+html, body, [class*="css"] {font-family:'DM Sans',sans-serif; color:var(--ink);}
+.stApp {background:var(--canvas);}
+.block-container {padding-top:1.45rem;padding-bottom:2.5rem;max-width:1380px;}
+[data-testid="stHeader"] {background:rgba(245,247,249,.92);}
+.hero {padding:1.35rem 1.55rem;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);margin-bottom:1.1rem;box-shadow:0 2px 10px rgba(20,35,50,.035);}
+.hero h1 {font-weight:800;letter-spacing:-.8px;margin:0;font-size:1.9rem;color:#1d2732;}
+.hero p {color:var(--muted);margin:.35rem 0 0 0;font-size:.94rem;}
+.eyebrow {text-transform:uppercase;letter-spacing:1.7px;font-size:.68rem;font-weight:800;color:var(--accent);margin-bottom:.35rem;}
+.kpi {background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:1rem 1.05rem;box-shadow:0 2px 8px rgba(20,35,50,.025);min-height:105px;}
+.kpi .label {font-size:.76rem;color:var(--muted);font-weight:600;}
+.kpi .value {font-size:1.55rem;font-weight:800;color:#202b36;margin-top:.25rem;}
+.kpi .hint {font-size:.74rem;color:#929ba5;margin-top:.15rem;}
+.section-title {font-weight:800;color:#202b36;font-size:1.2rem;margin:.3rem 0 .15rem;}
+.section-sub {color:var(--muted);font-size:.85rem;margin-bottom:.8rem;}
+.insight {border-left:3px solid var(--accent);background:var(--accent-soft);padding:.8rem .95rem;border-radius:0 10px 10px 0;color:#334b62;margin:.45rem 0 1rem;font-size:.9rem;}
+.note {background:#fff8e9;border:1px solid #f1e3c5;color:#725b2c;border-radius:10px;padding:.7rem .85rem;font-size:.83rem;}
+.good {background:#edf6f0;border:1px solid #d8e9dd;color:#356347;border-radius:10px;padding:.7rem .85rem;font-size:.83rem;}
+div[data-testid="stMetric"] {background:var(--paper);border:1px solid var(--line);padding:13px 15px;border-radius:12px;box-shadow:none;}
+div[data-testid="stMetricLabel"] {color:var(--muted);}
+div[data-testid="stMetricValue"] {color:#202b36;font-weight:800;}
+.stTabs [data-baseweb="tab-list"] {gap:4px;background:#edf0f3;padding:5px;border-radius:12px;}
+.stTabs [data-baseweb="tab"] {background:transparent;border-radius:8px;padding:9px 13px;color:#5d6874;font-weight:600;font-size:.84rem;}
+.stTabs [aria-selected="true"] {background:white !important;color:#1e4f7a !important;box-shadow:0 1px 4px rgba(20,35,50,.08);}
+[data-testid="stSidebar"] {background:#202a35;border-right:1px solid #303b47;}
+[data-testid="stSidebar"] * {color:#edf2f6;}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {color:#aeb9c4;}
+[data-testid="stSidebar"] hr {border-color:#3b4652;}
+[data-testid="stSidebar"] [data-testid="stRadio"] label {font-size:.9rem;}
+[data-testid="stSidebar"] [data-testid="stAlert"] {background:#2b3947;border:1px solid #405264;}
+[data-testid="stSidebar"] [data-testid="stFileUploader"] section {background:#293541;border-color:#536170;}
+.stButton>button, .stDownloadButton>button, [data-testid="stFormSubmitButton"] button {border-radius:9px;font-weight:650;border:1px solid #d7e0e8;background:#fff;color:#254d70;transition:all .15s ease;}
+.stButton>button:hover, .stDownloadButton>button:hover, [data-testid="stFormSubmitButton"] button:hover {border-color:#8daec9;background:#f3f8fc;color:#183e60;}
+.stButton>button[kind="primary"] {background:#285f91;color:#fff;border-color:#285f91;}
+.stButton>button[kind="primary"]:hover {background:#1e4e79;color:#fff;}
+[data-testid="stExpander"] {background:#fff;border:1px solid var(--line);border-radius:11px;}
+[data-testid="stDataFrame"] {border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+[data-testid="stPlotlyChart"] {background:#fff;border:1px solid var(--line);border-radius:12px;padding:5px;}
+hr {border-color:var(--line);}
+@media (max-width: 760px) { .block-container {padding-left:1rem;padding-right:1rem;} .hero h1 {font-size:1.5rem;} .stTabs [data-baseweb="tab"] {padding:8px 9px;font-size:.75rem;} }
 </style>
 """, unsafe_allow_html=True)
 
@@ -342,7 +355,7 @@ except Exception as e:
     st.stop()
 
 # ---------- HEADER & FILTERS ----------
-st.markdown('<div class="hero"><div class="eyebrow">LAPTOPHUB • SMART INVENTORY</div><h1>Data Intelligence Dashboard</h1><p>From raw data to business insight — satu ruang untuk memahami inventaris, transaksi, dan prediksi harga.</p></div>',unsafe_allow_html=True)
+st.markdown('<div class="hero"><div class="eyebrow">LAPTOPHUB / INVENTORY INTELLIGENCE</div><h1>Inventory workspace</h1><p>Ringkasan inventaris, performa penjualan, kualitas data, dan estimasi harga laptop dalam satu tempat.</p></div>',unsafe_allow_html=True)
 if mode == "Demo sintetis":
     st.markdown('<div class="note">⚠️ <b>DEMO DATA:</b> Seluruh angka pada tampilan ini dibuat secara sintetis untuk demonstrasi aplikasi. Bukan data operasional CV Mediasuja.</div>', unsafe_allow_html=True)
 elif mode == "Dataset Repository":
@@ -364,7 +377,7 @@ if stock_status=="Tersedia": filtered=filtered[filtered["stock"]>0]
 elif stock_status=="Stok kosong": filtered=filtered[filtered["stock"]==0]
 
 # ---------- TABS ----------
-tabs=st.tabs(["🏠 Executive Overview","🔎 Data Understanding","🧹 Data Quality","📊 Business Insights","🤖 Machine Learning","💡 Recommendations","⬇️ Data & Export"])
+tabs=st.tabs(["Overview","Data","Data Quality","Insights","Price Model","Actions","Export"])
 
 with tabs[0]:
     section("Executive Overview","Ringkasan kondisi inventaris berdasarkan filter yang dipilih.")
